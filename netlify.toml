@@ -1,0 +1,31 @@
+# Bhoomi on Netlify: static studio (dist) + the API as one function + prebuilt tree blocks.
+# Deploy from this folder with `npm run deploy:netlify` (builds locally, then uploads).
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["netlify/seed/**"]
+
+# tree blocks are static files on the hosted app
+[[redirects]]
+  from = "/api/blocks/files/*"
+  to = "/blocks/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[headers]]
+  for = "/blocks/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/blocks/index.json"
+  [headers.values]
+    Cache-Control = "no-cache"

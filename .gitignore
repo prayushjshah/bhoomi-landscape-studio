@@ -1,0 +1,14 @@
+node_modules
+dist
+data/*
+!data/.gitkeep
+.env
+*.log
+netlify/seed
+.netlify
+tools/tree_blocks/out/
+__pycache__/
+*.pyc
+.claude/
+.DS_Store
+Thumbs.db

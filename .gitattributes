@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+# CSVs keep their exact bytes (BOM, CRLF) so spreadsheet round-trips stay identical
+*.csv -text
+*.glb binary
+*.png binary
+*.jpg binary
+*.pdf binary
