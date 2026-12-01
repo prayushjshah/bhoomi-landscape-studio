@@ -13,7 +13,7 @@ Terrain-literate planting design: read a site's slope, drainage, sun and climate
 Needs Node 20+ (developed on Node 24). Python 3.8+ is optional; without it the 3D tree blocks fall back to simple massing.
 
 ```bash
-git clone <your-repo-url> bhoomi
+git clone https://github.com/prayushjshah/bhoomi-landscape-studio.git bhoomi
 cd bhoomi
 npm install
 npm run dev
@@ -60,21 +60,11 @@ npm test
 
 Live at https://bhoomi-studio.netlify.app (Netlify team `oneo-space-pdc`, open access, no passcode).
 
-Two ways to deploy:
-- **From your computer:** run `npm run deploy:netlify` (needs the Netlify CLI and a login).
-- **From the Git repo:** in Netlify, choose Add new project → Import from Git and pick this repository. `netlify.toml` already sets the build command, publish folder and functions folder, and Netlify's build image includes Python, so the tree blocks are generated during the build.
-
-The build the studio and copies the tree-block library to `dist/blocks`. It packs the species library, the zone overrides and every project (from `data/`, or from `seed-data/` on a fresh clone) into `netlify/seed`, then deploys `dist` together with `netlify/functions/api.ts`. That function is the whole Express API, from `server/app.ts`.
-
-On the hosted app, documents are stored in Netlify Blobs (store `bhoomi`). The first request seeds them from `netlify/seed`; later deploys don't overwrite the hosted data. To push a changed local library or new projects to an existing site, clear the store in Netlify (Blobs → bhoomi) before redeploying.
-
 Hosted limits:
 - tree blocks only change when you redeploy, and species added online fall back to simple massing;
 - no DXF export (it needs Python);
 - DEM uploads must be under about 6 MB;
 - each API call must finish within the function timeout (10 s by default).
-
-To emulate the hosted setup locally, use `scripts/netlify-dev.cmd`, which runs `netlify dev` on :8888.
 
 ### Configuration (`.env`, see `.env.example`)
 
