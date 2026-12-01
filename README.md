@@ -2,6 +2,12 @@
 
 Terrain-literate planting design: read a site's slope, drainage, sun and climate, match a native-first species palette to each intervention zone, lay out an editable plan, and study it in 3D — in one persistent viewport.
 
+<!-- demo-gif:start -->
+<p align="center">
+  <img src="docs/demo.gif" alt="Bhoomi: opening the Pavagadh hillside demo, drawing a new planting zone, choosing erosion control and letting the rules engine plant it, then orbiting the planted 3D terrain" width="100%">
+</p>
+<!-- demo-gif:end -->
+
 ## Run it
 
 Needs Node 20+ (developed on Node 24). Python 3.8+ is optional; without it the 3D tree blocks fall back to simple massing.
